@@ -1,0 +1,203 @@
+\documentclass[10pt,twocolumn]{article}
+
+% === PACKAGES ===
+\usepackage[margin=38pt, top=52pt, bottom=64pt]{geometry}
+
+% === DYNAMIC PREAMBLE ===
+\VAR{preamble | safe}
+% === END DYNAMIC PREAMBLE ===
+
+\usepackage{mathptmx}
+\usepackage{helvet}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{array}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.45em}
+\setlength{\headheight}{24pt}
+\setlength{\headsep}{10pt}
+\setlength{\columnsep}{18pt}
+
+% === COLORS (SciTechnol) ===
+\definecolor{SciTeal}{rgb}{0.016,0.290,0.259}
+\definecolor{SciGreen}{rgb}{0.306,0.604,0.306}
+\definecolor{SciAbstractBg}{rgb}{0.910,0.925,0.925}
+\definecolor{SciGray}{rgb}{0.35,0.35,0.35}
+\definecolor{Black}{rgb}{0,0,0}
+\definecolor{White}{rgb}{1,1,1}
+
+% === LINK COLORS ===
+\hypersetup{
+    colorlinks=true,
+    urlcolor=SciTeal,
+    citecolor=SciTeal,
+    linkcolor=SciTeal
+}
+
+% === SECTION HEADINGS ===
+\titleformat{name=\section,numberless}[block]
+  {\bfseries\fontsize{11.5}{13.5}\selectfont\color{SciTeal}}
+  {}
+  {0pt}
+  {}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+
+% === AUTHOR NAME PARSING ===
+\BLOCK{ set parts = author.split(" ") }
+\BLOCK{ set last = parts[-1] }
+\BLOCK{ set initials = parts[0][0:1] }
+
+% === FOOTNOTE RULE FOR BOTTOM-LEFT METADATA ===
+\renewcommand{\footnoterule}{%
+  \kern -3pt
+  \hrule width \columnwidth height 0.5pt
+  \kern 4pt
+}
+
+% === PAGE 1 HEADER & FOOTER ===
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \fancyheadoffset[L]{0pt}
+    \fancyheadoffset[R]{0pt}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.5pt}
+
+    \fancyfoot[L]{%
+      \begin{tabular}{@{}m{2.7cm}@{\hspace{8pt}}m{14.4cm}@{}}
+        \begin{minipage}{2.7cm}
+          \raggedright
+          {\sffamily\fontsize{12.5}{13.5}\selectfont\textbf{\textcolor{SciGreen}{Sci}\textcolor{SciTeal}{Technol}}}\\[1pt]
+          \textcolor{SciGreen}{\rule{2.55cm}{1.2pt}}\\[1pt]
+          {\sffamily\fontsize{4.5}{5.4}\selectfont\color{SciGray}International Publisher of Science,\\[-1pt]Technology and Medicine}
+        \end{minipage}
+        &
+        {\sffamily\fontsize{7.2}{9}\selectfont\color{SciGray}%
+          All articles published in \VAR{journalName | latex_escape | safe} are the property of SciTechnol, and is protected by copyright laws. Copyright \textcopyright\ \VAR{year}, SciTechnol, All Rights Reserved.%
+        }
+      \end{tabular}
+    }
+}
+
+% === SUBSEQUENT PAGES HEADER & FOOTER ===
+\fancypagestyle{subsequent}{
+    \fancyhf{}
+    \fancyheadoffset[L]{0pt}
+    \fancyheadoffset[R]{0pt}
+    \renewcommand{\headrulewidth}{0.5pt}
+    \renewcommand{\footrulewidth}{0.5pt}
+
+    \fancyhead[L]{%
+      \sffamily\fontsize{7.8}{9.5}\selectfont\color{Black}%
+      \textit{Citation: \VAR{last} \VAR{initials} (\VAR{year}) \VAR{title | latex_escape | safe}. \VAR{shortJournalName | latex_escape | safe} \VAR{volume}(\VAR{issues}):\VAR{pdfNo}}%
+    }
+
+    \fancyfoot[L]{%
+      \setlength{\fboxsep}{3pt}%
+      \colorbox{SciTeal}{\sffamily\fontsize{7.5}{9}\selectfont\color{White}\textbf{\strut\hspace{4pt}Volume \VAR{volume} \textbullet\ Issue \VAR{issues} \textbullet\ \VAR{manuscriptNo | latex_escape | safe}\hspace{4pt}}}%
+    }
+    \fancyfoot[R]{%
+      \sffamily\fontsize{7.8}{9.5}\selectfont\color{Black}\textbullet\ Page \thepage\ of \pageref{TotPages} \textbullet%
+    }
+}
+
+\pagestyle{subsequent}
+\thispagestyle{firstpage}
+
+% === MAIN DOCUMENT ===
+\begin{document}
+
+\twocolumn[{%
+  \vspace*{-18pt}%
+  \begin{tabular*}{\textwidth}{@{}p{0.38\textwidth}@{\extracolsep{\fill}}p{0.58\textwidth}@{}}
+    \vspace{0pt}%
+    {\sffamily\fontsize{8}{10}\selectfont\color{SciGray}\VAR{last}, \VAR{shortJournalName | latex_escape | safe} \VAR{year}, \VAR{volume}:\VAR{issues}}
+    &
+    \vspace{0pt}\raggedleft
+    {\sffamily\fontsize{15.5}{18.5}\selectfont\color{SciTeal}\textbf{\VAR{journalName | latex_escape | safe}}}
+  \end{tabular*}\\[5pt]
+  \begin{tcolorbox}[colback=SciTeal, colframe=SciTeal, arc=0pt, boxrule=0pt, left=8pt, right=8pt, top=4pt, bottom=4pt]
+    \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+      {\sffamily\fontsize{10}{12}\selectfont\color{White}\textbf{\VAR{type | latex_escape | safe}}} &
+      {\sffamily\fontsize{8.5}{10}\selectfont\color{White}\textbf{A SCITECHNOL JOURNAL}}
+    \end{tabular*}
+  \end{tcolorbox}
+  \vspace{8pt}%
+}]
+\thispagestyle{firstpage}
+
+% --- Left Column Top: Title, Author, Affiliation, Abstract ---
+{\raggedright
+  {\fontsize{15.5}{19}\selectfont\color{SciTeal}\textbf{\VAR{title | latex_escape | safe}}}\par
+  \vspace{6pt}
+  {\sffamily\fontsize{9.5}{11.5}\selectfont\color{Black}\textbf{\VAR{author}*}}\par
+  \vspace{2pt}
+  {\sffamily\fontsize{7.8}{9.5}\selectfont\color{SciGray}\VAR{authorsDepartment | latex_escape | safe}}\par
+}
+\vspace{6pt}
+
+\begin{tcolorbox}[colback=SciAbstractBg, colframe=SciAbstractBg, arc=0pt, boxrule=0pt, left=8pt, right=8pt, top=6pt, bottom=7pt]
+  \raggedright
+  {\sffamily\fontsize{10}{12}\selectfont\color{SciTeal}\textbf{Abstract}}\par
+  \vspace{3pt}
+  {\fontsize{8.5}{10.5}\selectfont\color{Black}\justifying \VAR{abstract | latex_escape | safe}}\par
+  \BLOCK{ if keywords }
+  \vspace{4pt}
+  {\fontsize{8}{9.8}\selectfont\color{Black}\textbf{Keywords:} \VAR{keywords | latex_escape | safe}}
+  \BLOCK{ endif }
+\end{tcolorbox}
+
+% --- Bottom-Left Column 1 Metadata Block (placed via column-1 footnote) ---
+\begingroup
+\renewcommand{\thefootnote}{}%
+\footnotetext{%
+  \noindent\sffamily\fontsize{7.2}{9}\selectfont\color{Black}%
+  \textbf{*Corresponding author:} \VAR{author}, \VAR{authorsDepartment | latex_escape | safe}, E-mail: \href{mailto:\VAR{email}}{\VAR{email | latex_escape | safe}}\\[3pt]
+  \textbf{Citation:} \VAR{last} \VAR{initials} (\VAR{year}) \VAR{title | latex_escape | safe}. \VAR{shortJournalName | latex_escape | safe} \VAR{volume}:\VAR{pdfNo}\\[3pt]
+  \textbf{Received:} \VAR{received}, \textbf{Manuscript No.} \VAR{manuscriptNo | latex_escape | safe}, \textbf{Published:} \VAR{published}%
+  \BLOCK{ if doi }, \textbf{DOI:} \href{\VAR{parentLink | latex_escape | safe}}{\VAR{doi | latex_escape | safe}}\BLOCK{ endif }%
+}%
+\endgroup
+
+\vspace{2pt}
+\fontsize{9}{11}\selectfont\color{Black}
+
+\section*{Introduction}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{introduction | latex_escape | safe}
+\end{otherlanguage}
+
+\section*{Description}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{description | latex_escape | safe}
+\end{otherlanguage}
+
+\BLOCK{ if discussion }
+\section*{Discussion}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{discussion | latex_escape | safe}
+\end{otherlanguage}
+\BLOCK{ endif }
+
+\section*{Conclusion}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{conclusion | latex_escape | safe}
+\end{otherlanguage}
+
+\section*{References}
+\fontsize{7.8}{9.6}\selectfont
+\begin{enumerate}
+\BLOCK{ if content|length == 0 }
+    \item No references generated.
+\BLOCK{ else }
+\BLOCK{ for key, item in content.items() }
+    \item \VAR{(item.authors_short or item.author) | latex_escape | safe} (\VAR{item.published or item.year}) \href{\VAR{item.url | latex_escape | safe}}{\VAR{item.title | latex_escape | safe}}. \textit{\VAR{(item.journalShortName or item.journal) | latex_escape | safe}} \VAR{item.volume}: \VAR{item.pageRangeOrNumber or item.pages}.
+\BLOCK{ endfor }
+\BLOCK{ endif }
+\end{enumerate}
+
+\label{TotPages}
+\end{document}

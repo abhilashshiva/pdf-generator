@@ -1,0 +1,419 @@
+% ============================================================================
+% iMedPub Journal LaTeX Template
+% Version: 2.1.22 (Logo Text Capitalization Refined)
+% Engine: pdfLaTeX (Overleaf-compatible, no XeLaTeX required)
+% Compile: pdflatex imedpub-template.tex  (run twice for references)
+% ============================================================================
+% Production-ready template matching iMedPub published proof format.
+% All colors, dimensions, and typography extracted from published PDFs.
+%
+% Tested on: Overleaf (TeX Live 2025), local TeX Live 2023+
+% ============================================================================
+
+% === DOCUMENT CLASS ==========================================================
+\documentclass[10pt, a4paper]{article}
+
+% === ENCODING AND FONTS (Handled dynamically by backend via XeLaTeX) ===
+\VAR{preamble | safe}
+
+
+% === PAGE GEOMETRY ============================================================
+\usepackage[
+  a4paper,
+  left=10mm,
+  right=8.5mm,
+  top=29mm,         
+  bottom=20mm,
+  headheight=8mm,
+  headsep=0pt,
+  footskip=12mm
+]{geometry}
+
+% === COLORS ===================================================================
+\usepackage[dvipsnames]{xcolor}
+\definecolor{imedHeaderDark}{HTML}{353D3C}   
+\definecolor{imedAccent}{HTML}{A75283}       
+% Updated to a lighter, softer blue to match professional publishing standards
+\definecolor{imedLinkBlue}{HTML}{4A90E2}     
+\definecolor{imedWhite}{HTML}{FFFFFF}        
+
+% === LAYOUT PACKAGES ==========================================================
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage[
+  colorlinks=true,
+  urlcolor=imedLinkBlue,
+  linkcolor=black,
+  citecolor=imedAccent,
+  bookmarks=false,
+  pdfstartview=FitH
+]{hyperref}
+
+% === TYPOGRAPHY PACKAGES ======================================================
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{indentfirst} % Forces first-line indentation after section headings
+\usepackage[
+  labelfont=bf,
+  labelsep=colon,
+  font=small,
+  justification=justified
+]{caption}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{lastpage}
+
+% === CONTENT PACKAGES =========================================================
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{calc}
+\usepackage{etoolbox}
+\usepackage{url}
+\urlstyle{rm} % Forces all URLs to use the normal upright Roman font (Times New Roman)
+\def\UrlBreaks{\do\/\do-\do.\do=\do_\do?\do\&\do\#\do\%}
+
+% === PARAGRAPH AND SPACING SETTINGS ==========================================
+\setlength{\parindent}{5mm}
+\setlength{\parskip}{0pt plus 0.5pt}
+\setlength{\columnsep}{5.5mm}
+\setstretch{1.15}
+
+% === HYPHENATION CONTROL (iMedPub: reduce excessive word breaking) ============
+\lefthyphenmin=4
+\righthyphenmin=4
+\hyphenpenalty=5000
+\exhyphenpenalty=5000
+\doublehyphendemerits=50000
+\finalhyphendemerits=50000
+\tolerance=3000
+\emergencystretch=2em
+
+% === SECTION HEADING STYLES ===================================================
+% Removed the '*' to allow the indentfirst package to apply standard indentation
+\titleformat{\section}
+  {\fontsize{15pt}{18pt}\selectfont\bfseries}
+  {}{0pt}{}
+\titlespacing{\section}{0pt}{12pt plus 2pt}{4pt plus 1pt}
+
+\titleformat{\subsection}
+  {\fontsize{13pt}{15.6pt}\selectfont\bfseries\color{imedAccent}}
+  {}{0pt}{}
+\titlespacing{\subsection}{0pt}{8pt plus 2pt}{3pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\fontsize{11pt}{13.2pt}\selectfont\bfseries}
+  {}{0pt}{}
+\titlespacing{\subsubsection}{0pt}{6pt plus 1pt}{2pt plus 1pt}
+
+% === REFERENCE LIST STYLE =====================================================
+\newlist{reflist}{enumerate}{1}
+\setlist[reflist]{
+  label={\color{black}\arabic*.}, % Changed from imedAccent (pink) to black
+  leftmargin=1.5em,
+  itemsep=6pt,
+  parsep=0pt,
+  font=\fontsize{9pt}{11.5pt}\selectfont
+}
+
+% ============================================================================
+%  JOURNAL CONFIGURATION
+% ============================================================================
+\newcommand{\journalname}{\VAR{journalName | latex_escape | safe}}
+\newcommand{\journalissn}{\VAR{ISSN | latex_escape | safe}}
+\newcommand{\journalyear}{\VAR{year}}
+\newcommand{\journalvolume}{Vol.\VAR{volume} No. \VAR{issues}:\VAR{pdfNo}}
+\newcommand{\journalurl}{\VAR{parentLink}}
+\newcommand{\journalshortname}{\VAR{shortJournalName | latex_escape | safe}}
+
+\newcommand{\articletype}{\VAR{type | latex_escape | safe}}
+\newcommand{\articletitle}{\VAR{title | latex_escape | safe}}
+\newcommand{\articledoi}{\VAR{doi}}
+
+\newcommand{\authorname}{\VAR{author | safe}}
+\newcommand{\authoraffiliation}{\VAR{authorsDepartment | latex_escape | safe}}
+\newcommand{\correspondingauthor}{\VAR{addressForCorres | latex_escape | safe}, \VAR{authorsDepartment | latex_escape | safe}, E-mail: \VAR{email | latex_escape | safe}}
+
+\newcommand{\receiveddate}{\VAR{received}}
+\newcommand{\manuscriptno}{\VAR{manuscriptNo}}
+\newcommand{\editorassigneddate}{\VAR{editorAssigned}}
+\newcommand{\preqcno}{\VAR{preQCNo}}
+\newcommand{\revieweddate}{\VAR{reviewed}}
+\newcommand{\qcno}{\VAR{QCNo}}
+\newcommand{\reviseddate}{\VAR{revised}}
+\newcommand{\revisedmanuscriptno}{\VAR{RManuNo}}
+\newcommand{\publisheddate}{\VAR{published}}
+
+\newcommand{\citationtext}{\VAR{author_citation | safe} (\VAR{year}) \VAR{title | latex_escape | safe}. \VAR{shortJournalName | latex_escape | safe}\ Vol.~\VAR{raw_volume} No.\VAR{raw_issues}: \VAR{pdfNo}.}
+
+% ============================================================================
+%  PAGE 1 HEADER — TikZ overlay (REFINED LAYOUT)
+% ============================================================================
+\newcommand{\imedpubheaderfirstpage}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    %
+    % --- Dark charcoal block (upper-left) ---
+    \fill[imedHeaderDark]
+      ([xshift=10mm, yshift=0mm]current page.north west) --
+      ([xshift=59mm, yshift=0mm]current page.north west) 
+      [rounded corners=12pt] --
+      ([xshift=59mm, yshift=-35mm]current page.north west) --
+      ([xshift=10mm, yshift=-35mm]current page.north west) 
+      [sharp corners] -- cycle;
+      
+    % ========================================================================
+    % --- Magenta band (center-right) ---
+    \fill[imedAccent]
+      ([xshift=61.5mm, yshift=-17mm]current page.north west) rectangle
+      ([xshift=168mm, yshift=-32mm]current page.north west);
+
+    % --- Banner Extension & Connector Lines ---
+    \fill[imedAccent!50]
+      ([xshift=168mm, yshift=-17mm]current page.north west) rectangle
+      ([xshift=172mm, yshift=-32mm]current page.north west);
+
+    % Left horizontal connector (thickness 2pt, optically shifted to -25.8mm, color matched to extension)
+    \draw[imedAccent!50, line width=2pt]
+      ([xshift=59mm, yshift=-25.8mm]current page.north west) --
+      ([xshift=61.5mm, yshift=-25.8mm]current page.north west);
+
+    % Right horizontal connector (thickness 2pt, optically shifted to -25.8mm, color matched to extension)
+    \draw[imedAccent!50, line width=2pt]
+      ([xshift=172mm, yshift=-25.8mm]current page.north west) --
+      ([xshift=201.5mm, yshift=-25.8mm]current page.north west);
+    % ========================================================================
+
+    % --- LEFT PANEL GROUPED CONTENT ---
+    \node[anchor=north, text=imedWhite, font={\arielfont\bfseries\fontsize{10pt}{12pt}\selectfont}]
+      at ([xshift=34.5mm, yshift=-6mm]current page.north west) {\articletype};
+
+    \node[anchor=south, align=center]
+      at ([xshift=34.5mm, yshift=-31.5mm]current page.north west) {
+        {\baskervillefont\fontsize{16pt}{16pt}\selectfont\textcolor{imedAccent}{IMedPub Journals}}\\[1.5mm]
+        {\arielfont\fontsize{11pt}{13pt}\selectfont\textcolor{imedWhite}{www.imedpub.com}}
+      };
+
+    % ========================================================================
+    % --- RIGHT PANEL CONTENT ---
+    \node[anchor=east, text=imedWhite, font={\journalfont\fontsize{12pt}{14.5pt}\selectfont}]
+      at ([xshift=164mm, yshift=-21.5mm]current page.north west) {\journalname};
+
+    % Right-aligned ISSN
+    \BLOCK{ if ISSN }
+    \node[anchor=east, text=imedWhite, font={\journalfont\fontsize{12pt}{14.5pt}\selectfont}]
+      at ([xshift=164mm, yshift=-27.5mm]current page.north west) {ISSN \journalissn};
+    \BLOCK{ endif }
+
+    % --- CENTERED YEAR AND VOLUME BLOCK ---
+    \node[anchor=center, align=center]
+      at ([xshift=186.75mm, yshift=-25.5mm]current page.north west) {
+        {\arielfont\bfseries\fontsize{15pt}{18pt}\selectfont\textcolor{black}{\journalyear}}\\[1.5mm]
+        {\journalfont\fontsize{9pt}{11pt}\selectfont\textcolor{black}{\journalvolume}}
+      };
+    % ========================================================================
+
+  \end{tikzpicture}%
+}
+
+% ============================================================================
+%  PAGE 2+ HEADER — simplified magenta band
+% ============================================================================
+\newcommand{\imedpubheadercontinuation}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[imedAccent]
+      ([xshift=10mm, yshift=-7.5mm]current page.north west) rectangle
+      ([xshift=166mm, yshift=-21.5mm]current page.north west);
+
+    % --- Banner Extension & Connector Line ---
+    \fill[imedAccent!50]
+      ([xshift=166mm, yshift=-7.5mm]current page.north west) rectangle
+      ([xshift=169mm, yshift=-21.5mm]current page.north west);
+      
+    % Right horizontal connector (thickness 2pt, optically shifted to -15.8mm, color matched to extension)
+    \draw[imedAccent!50, line width=2pt]
+      ([xshift=169mm, yshift=-15.8mm]current page.north west) --
+      ([xshift=201.5mm, yshift=-15.8mm]current page.north west);
+    % ========================================================================
+      
+    % Right-aligned Journal Name
+    \node[anchor=east, text=imedWhite, font={\journalfont\fontsize{12pt}{14.5pt}\selectfont}]
+      at ([xshift=163mm, yshift=-11mm]current page.north west) {\journalname};
+      
+    % Right-aligned ISSN consistently placed below journal name
+    \BLOCK{ if ISSN }
+    \node[anchor=east, text=imedWhite, font={\journalfont\fontsize{12pt}{14.5pt}\selectfont}]
+      at ([xshift=163mm, yshift=-17.5mm]current page.north west) {ISSN \journalissn};
+    \BLOCK{ endif }
+      
+    % --- CENTERED YEAR AND VOLUME BLOCK ---
+    \node[anchor=center, align=center]
+      at ([xshift=185.25mm, yshift=-15.5mm]current page.north west) {
+        {\arielfont\bfseries\fontsize{15pt}{18pt}\selectfont\textcolor{black}{\journalyear}}\\[1.5mm]
+        {\journalfont\fontsize{9pt}{11pt}\selectfont\textcolor{black}{\journalvolume}}
+      };
+  \end{tikzpicture}%
+}
+
+% ============================================================================
+%  FOOTER STYLES
+% ============================================================================
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[L]{%
+    {\journalfont\fontsize{8pt}{10pt}\selectfont
+      \textcopyright\ Copyright iMedPub \textbar\
+      \textcolor{imedLinkBlue}{This article is available from:}
+      \href{\journalurl}{\textcolor{black}{\nolinkurl{\journalurl}}}}%
+  }%
+  \fancyfoot[R]{%
+    {\journalfont\fontsize{17pt}{20pt}\selectfont\thepage}%
+  }%
+}
+
+\fancypagestyle{continuation}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  % Continuation-page TikZ header drawn via fancyhdr (mirrors Hilaris architecture)
+  \fancyhead[C]{\imedpubheadercontinuation}%
+  \fancyfoot[L]{%
+    {\journalfont\fontsize{17pt}{20pt}\selectfont\thepage}%
+  }%
+  \fancyfoot[R]{%
+    {\journalfont\fontsize{8pt}{10pt}\selectfont
+      \textcolor{imedLinkBlue}{This article is available from:}
+      \href{\journalurl}{\textcolor{black}{\nolinkurl{\journalurl}}}}%
+  }%
+}
+
+\pagestyle{continuation}
+
+% ============================================================================
+%  TITLE BLOCK COMMAND
+% ============================================================================
+\newcommand{\maketitleblock}{%
+  \imedpubheaderfirstpage%
+  \vspace*{5mm}%
+  
+  % A fully justified block for the metadata, perfectly respecting right page margins
+  {%
+   \setlength{\parindent}{0pt}% Forces alignment strictly to the 10mm geometry margin
+   
+   % --- Article Title ---
+   {\fontsize{16pt}{19.2pt}\selectfont\bfseries \articletitle\par}
+   \vspace{6pt}
+   
+   % --- Author Name ---
+   {\journalfont\bfseries\fontsize{12pt}{14.4pt}\selectfont
+    \textcolor{imedAccent}{\authorname\textsuperscript{*}}\par}
+   \vspace{4pt}
+   
+   % --- Affiliation ---
+   {\fontsize{9pt}{11pt}\selectfont\authoraffiliation\par}
+   \vspace{6pt}
+   
+   % --- Corresponding Author ---
+   {\fontsize{9pt}{11pt}\selectfont
+    \textbf{Corresponding author:} \correspondingauthor\par}
+   \vspace{6pt}
+   
+   % --- Manuscript Tracking Dates ---
+   {\fontsize{9pt}{11pt}\selectfont
+    \textbf{Received date:} \receiveddate, Manuscript No.\ \manuscriptno;
+    \textbf{Editor assigned date:} \editorassigneddate, PreQC No.\ \preqcno;
+    \textbf{Reviewed date:} \revieweddate, QC No.\ \qcno;
+    \textbf{Revised date:} \reviseddate, Manuscript No.\ \revisedmanuscriptno;
+    \textbf{Published date:} \publisheddate\BLOCK{ if doi }, DOI: \articledoi\BLOCK{ endif }\par}
+   \vspace{6pt}
+   
+   % --- Citation ---
+   {\fontsize{9pt}{11pt}\selectfont
+    \textbf{Citation:} \citationtext\par}
+  }
+  \vspace{8pt}%
+}
+
+% ============================================================================
+%  CONTINUATION HEADER — driven by \pagestyle{continuation} via fancyhdr
+%  (everypage package removed; fancyhdr\fancyhead[C]{} handles pages 2+)
+% ============================================================================
+
+% ============================================================================
+%  CONVENIENCE COMMANDS FOR AUTHORS
+% ============================================================================
+\newcommand{\figref}[1]{\textbf{Figure~#1}}
+\newcommand{\tabref}[1]{\textbf{Table~#1}}
+\newcommand{\authmark}[1]{\textsuperscript{#1}}
+
+% ============================================================================
+%  DOCUMENT
+% ============================================================================
+\begin{document}
+
+\thispagestyle{firstpage}
+
+% ---------- TITLE BLOCK (single-column) ------------------------------------
+\maketitleblock
+
+% NOTE: A per-page \newgeometry switch was previously attempted here to shrink
+% the top margin on continuation pages, but it silently failed to apply
+% (multicols' custom output routine does not interact reliably with
+% \afterpage). The document now uses a single top=20mm margin defined once
+% in the geometry package options above, with page 1 compensated via
+% \vspace in \maketitleblock, so no mid-document geometry change is needed.
+
+% ---------- BODY TEXT (two-column) -----------------------------------------
+\begin{multicols}{2}
+\raggedcolumns
+
+\section*{Introduction}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{introduction | latex_escape | safe}
+\end{otherlanguage}
+
+\section*{Description}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{description | latex_escape | safe}
+\end{otherlanguage}
+
+\section*{Conclusion}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{conclusion | latex_escape | safe}
+\end{otherlanguage}
+
+\section*{Acknowledgement}
+
+\noindent None.
+
+\section*{Conflict of Interest}
+
+\noindent None.
+
+\section*{References}
+
+{\fontsize{9pt}{11.5pt}\selectfont
+\begin{reflist}
+\BLOCK{ if content|length == 0 }
+    \item No references generated.  
+\BLOCK{ else }
+\BLOCK{ for key, item in content.items() }
+    \BLOCK{ if loop.index <= 5 }
+    \item \href{\VAR{item.url}}{\textcolor{black}{%
+        \VAR{item.authors_short | latex_escape | safe}.
+        (\VAR{item.published}).
+        \VAR{item.title | latex_escape | safe}.
+        \VAR{item.journalShortName | latex_escape | safe}
+        \VAR{item.volume}: \VAR{item.pageRangeOrNumber}.
+    }}
+    \BLOCK{ endif }
+\BLOCK{ endfor }
+\BLOCK{ endif }
+\end{reflist}
+}
+
+\end{multicols}
+
+\end{document}

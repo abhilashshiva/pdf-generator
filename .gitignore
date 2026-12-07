@@ -1,0 +1,28 @@
+# Environment & Secrets
+.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated Outputs & Runtime State
+Apps/DB/*
+!Apps/DB/.gitkeep
+!Apps/DB/PDFStorePulsus/
+Apps/DB/PDFStorePulsus/*
+!Apps/DB/PDFStorePulsus/.gitkeep
+!Apps/DB/TempLogsPulsus/
+Apps/DB/TempLogsPulsus/*
+!Apps/DB/TempLogsPulsus/.gitkeep
+
+temp/*
+!temp/.gitkeep
+generated_pdfs/
+issue_releases/
+*.log
+*.aux
+*.out
+*.toc

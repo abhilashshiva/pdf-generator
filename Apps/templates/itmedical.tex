@@ -1,0 +1,225 @@
+\documentclass[10pt]{article}
+
+% === PACKAGES ===
+\usepackage[margin=35pt, top=82pt, bottom=52pt]{geometry}
+
+% === DYNAMIC PREAMBLE ===
+\VAR{preamble | safe}
+% === END DYNAMIC PREAMBLE ===
+
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{array}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\headheight}{56pt}
+\setlength{\headsep}{12pt}
+\setlength{\columnsep}{16pt}
+
+% === COLORS (IT Medical Team / Health Science Journal) ===
+\definecolor{ItDarkGray}{rgb}{0.32,0.32,0.32}
+\definecolor{ItCyan}{rgb}{0.45,0.72,0.95}
+\definecolor{ItNavy}{rgb}{0.05,0.22,0.40}
+\definecolor{ItAbstractBg}{rgb}{0.63,0.71,0.80}
+\definecolor{Black}{rgb}{0,0,0}
+\definecolor{White}{rgb}{1,1,1}
+
+% === LINK COLORS ===
+\hypersetup{
+    colorlinks=true,
+    urlcolor=ItNavy,
+    citecolor=ItNavy,
+    linkcolor=ItNavy
+}
+
+% === SECTION HEADINGS ===
+\titleformat{name=\section,numberless}[block]
+  {\bfseries\fontsize{13}{15}\selectfont\color{Black}}
+  {}
+  {0pt}
+  {}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+% === AUTHOR NAME PARSING ===
+\BLOCK{ set parts = author.split(" ") }
+\BLOCK{ set last = parts[-1] }
+\BLOCK{ set initials = parts[0][0:1] }
+
+% === PAGE 1 HEADER & FOOTER ===
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \fancyheadoffset[L]{0pt}
+    \fancyheadoffset[R]{0pt}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+
+    \fancyhead[C]{%
+      \begin{tabular*}{\textwidth}{@{}p{0.23\textwidth}@{\hspace{6pt}}p{0.58\textwidth}@{\hspace{6pt}}p{0.16\textwidth}@{}}
+        \begin{tcolorbox}[colback=ItDarkGray, colframe=ItDarkGray, arc=0pt, boxrule=0pt, left=6pt, right=6pt, top=5pt, bottom=5pt, equal height group=hdr1]
+          \centering
+          {\fontsize{9}{11}\selectfont\color{White}\textbf{\VAR{type | latex_escape | safe}}}\\[4pt]
+          {\fontsize{10}{12}\selectfont\color{ItCyan}\textbf{IT Medical Team}}\\[1pt]
+          {\fontsize{7.5}{9}\selectfont\color{White}\href{https://www.itmedicalteam.pl/}{\color{White}https://www.itmedicalteam.pl/}}
+        \end{tcolorbox}
+        &
+        \begin{tcolorbox}[colback=ItNavy, colframe=ItNavy, arc=0pt, boxrule=0pt, left=8pt, right=8pt, top=10pt, bottom=10pt, equal height group=hdr1]
+          \centering
+          {\fontsize{11}{13}\selectfont\color{White}\textbf{\VAR{journalName | latex_escape | safe}}}\\[3pt]
+          \BLOCK{ if ISSN }
+          {\fontsize{9.5}{11}\selectfont\color{White}\textbf{ISSN \VAR{ISSN | latex_escape | safe}}}
+          \BLOCK{ endif }
+        \end{tcolorbox}
+        &
+        \begin{minipage}[b][1.45cm][c]{0.16\textwidth}
+          \raggedleft
+          {\fontsize{13}{15}\selectfont\color{Black}\textbf{\VAR{year}}}\\[2pt]
+          \rule{\linewidth}{0.6pt}\\[2pt]
+          {\fontsize{7.5}{9}\selectfont\color{Black}Vol. \VAR{volume} No. \VAR{issues}: \VAR{pdfNo}}
+        \end{minipage}
+      \end{tabular*}
+    }
+
+    \fancyfoot[L]{%
+      \fontsize{7.5}{9}\selectfont\color{Black}%
+      \textcopyright\ Copyright IT Medical Team \textbar\ This article is available in: \href{\VAR{parentLink | latex_escape | safe}}{\VAR{parentLink | latex_escape | safe}}%
+    }
+    \fancyfoot[R]{%
+      \fontsize{11}{13}\selectfont\color{Black}\textbf{\thepage}%
+    }
+}
+
+% === SUBSEQUENT PAGES HEADER & FOOTER ===
+\fancypagestyle{subsequent}{
+    \fancyhf{}
+    \fancyheadoffset[L]{0pt}
+    \fancyheadoffset[R]{0pt}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+
+    \fancyhead[C]{%
+      \begin{tabular*}{\textwidth}{@{}p{0.81\textwidth}@{\hspace{8pt}}p{0.16\textwidth}@{}}
+        \begin{tcolorbox}[colback=ItNavy, colframe=ItNavy, arc=0pt, boxrule=0pt, left=8pt, right=14pt, top=6pt, bottom=6pt]
+          \raggedleft
+          {\fontsize{10.5}{12.5}\selectfont\color{White}\textbf{\VAR{journalName | latex_escape | safe}}}\\[2pt]
+          \BLOCK{ if ISSN }
+          {\fontsize{9.5}{11}\selectfont\color{White}\textbf{ISSN \VAR{ISSN | latex_escape | safe}}}
+          \BLOCK{ endif }
+        \end{tcolorbox}
+        &
+        \begin{minipage}[b][1.1cm][c]{0.16\textwidth}
+          \raggedleft
+          {\fontsize{13}{15}\selectfont\color{Black}\textbf{\VAR{year}}}\\[2pt]
+          \rule{\linewidth}{0.6pt}\\[2pt]
+          {\fontsize{7.5}{9}\selectfont\color{Black}Vol. \VAR{volume} No. \VAR{issues}: \VAR{pdfNo}}
+        \end{minipage}
+      \end{tabular*}
+    }
+
+    \fancyfoot[L]{%
+      \fontsize{7.5}{9}\selectfont\color{Black}%
+      \textcopyright\ Under License of Creative Commons Attribution 3.0 License%
+    }
+    \fancyfoot[R]{%
+      \fontsize{11}{13}\selectfont\color{Black}\textbf{\thepage}%
+    }
+}
+
+\pagestyle{subsequent}
+\thispagestyle{firstpage}
+
+% === MAIN DOCUMENT ===
+\begin{document}
+
+% --- Top Two-Column Title / Abstract & Author / Citation Block ---
+\noindent
+\begin{minipage}[t]{0.63\textwidth}
+  \raggedleft
+  {\fontsize{14}{17}\selectfont\color{Black}\textbf{\VAR{title | latex_escape | safe}}}\par
+  \vspace{6pt}
+  \begin{tcolorbox}[colback=ItAbstractBg, colframe=ItAbstractBg, arc=0pt, boxrule=0pt, left=8pt, right=8pt, top=6pt, bottom=8pt]
+    \raggedright
+    {\fontsize{11.5}{13.5}\selectfont\color{ItNavy}\textbf{Abstract}}\par
+    \vspace{3pt}
+    {\fontsize{8.5}{10.5}\selectfont\color{Black}\justifying \VAR{abstract | latex_escape | safe}}\par
+    \BLOCK{ if keywords }
+    \vspace{4pt}
+    {\fontsize{8}{9.8}\selectfont\color{Black}\textbf{Keywords:} \VAR{keywords | latex_escape | safe}}
+    \BLOCK{ endif }
+  \end{tcolorbox}
+  \vspace{3pt}
+  \raggedright
+  {\fontsize{7.8}{9.8}\selectfont\color{Black}%
+    \textbf{Received:} \VAR{received}; \textbf{Manuscript No.} \VAR{manuscriptNo}; \textbf{Published:} \VAR{published}%
+    \BLOCK{ if doi }; \textbf{DOI:} \href{\VAR{parentLink | latex_escape | safe}}{\VAR{doi | latex_escape | safe}}\BLOCK{ endif }%
+  }\par
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.33\textwidth}
+  \raggedright
+  {\fontsize{10}{12}\selectfont\color{Black}\textbf{\VAR{author}*}}\par
+  \vspace{3pt}
+  {\fontsize{8.2}{10}\selectfont\color{Black}\VAR{authorsDepartment | latex_escape | safe}}\par
+  \vspace{6pt}
+  {\fontsize{8.5}{10.2}\selectfont\color{Black}\textbf{*Corresponding author:}}\par
+  {\fontsize{8.5}{10.2}\selectfont\color{Black}\VAR{author}}\par
+  \vspace{3pt}
+  {\fontsize{8.2}{10}\selectfont\color{Black}Email: \href{mailto:\VAR{email}}{\VAR{email | latex_escape | safe}}}\par
+  \vspace{4pt}
+  {\fontsize{8.2}{10}\selectfont\color{Black}\VAR{authorsDepartment | latex_escape | safe}}\par
+  \vspace{8pt}
+  {\fontsize{8.2}{10}\selectfont\color{Black}%
+    \textbf{Citation:} \VAR{last} \VAR{initials} (\VAR{year}) \VAR{title | latex_escape | safe}. \VAR{shortJournalName | latex_escape | safe}. Vol. \VAR{volume} No. \VAR{issues}: \VAR{pdfNo}.%
+  }\par
+\end{minipage}
+
+\vspace{6pt}
+
+% --- Two-Column Body ---
+\begin{multicols}{2}
+\fontsize{9}{11}\selectfont\color{Black}
+
+\section*{Introduction}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{introduction | latex_escape | safe}
+\end{otherlanguage}
+
+\section*{Description}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{description | latex_escape | safe}
+\end{otherlanguage}
+
+\BLOCK{ if discussion }
+\section*{Discussion}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{discussion | latex_escape | safe}
+\end{otherlanguage}
+\BLOCK{ endif }
+
+\section*{Conclusion}
+\begin{otherlanguage}{\VAR{lang_name}}
+\VAR{conclusion | latex_escape | safe}
+\end{otherlanguage}
+
+\section*{References}
+\fontsize{8}{9.8}\selectfont
+\begin{enumerate}
+\BLOCK{ if content|length == 0 }
+    \item No references generated.
+\BLOCK{ else }
+\BLOCK{ for key, item in content.items() }
+    \item \VAR{item.authors_short | latex_escape | safe} (\VAR{item.published}) \href{\VAR{item.url | latex_escape | safe}}{\VAR{item.title | latex_escape | safe}}. \textit{\VAR{item.journalShortName | latex_escape | safe}} \VAR{item.volume}: \VAR{item.pageRangeOrNumber}.
+\BLOCK{ endfor }
+\BLOCK{ endif }
+\end{enumerate}
+
+\end{multicols}
+
+\label{TotPages}
+\end{document}
